@@ -1,0 +1,416 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الأرقام الداخلية</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo / Tajawal العربي الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    // كحلي داكن احترافي
+                            primary: '#1e3a8a', // أزرق مؤسسي
+                            accent: '#0284c7',  // سماوي مشرق
+                            gold: '#d97706',    // لمسة ذهبية هندسية
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- الهيدر العلوي بتصميم عصري -->
+    <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-4 sm:py-5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- أيقونة مبنى / هاتف هندسية -->
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0 shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">دليل الأرقام الداخلية</h1>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">الوصول السريع لجميع التحويلات والأقسام</p>
+                    </div>
+                </div>
+                
+                <!-- شارة عدد التحويلات -->
+                <div class="hidden sm:flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>مُحدّث ومُفعّل</span>
+                </div>
+            </div>
+
+            <!-- شريط البحث الفوري -->
+            <div class="mt-4 relative">
+                <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="ابحث بالاسم، القسم، أو رقم التحويلة (مثلاً: حاتم، حسابات، 117)..." 
+                    class="w-full bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl py-3 pr-11 pl-10 text-sm sm:text-base shadow-md focus:outline-none focus:ring-2 focus:ring-sky-400 transition"
+                >
+                <!-- زر مسح البحث -->
+                <button 
+                    id="clearSearchBtn" 
+                    type="button"
+                    aria-label="مسح البحث"
+                    class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600 transition"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-5">
+
+        <!-- بطاقة الدعم الفني البارزة (IT) -->
+        <div class="bg-gradient-to-l from-amber-500 to-amber-600 rounded-2xl p-4 sm:p-5 text-white shadow-md shadow-amber-500/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-amber-400/50">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-white/25 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">دعم فني</span>
+                        <h2 class="text-base sm:text-lg font-extrabold">IT - الدعم الفني السريع</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-50 mt-0.5">لأي استفسار تقني أو مساعدة فورية في الأجهزة والشبكة</p>
+                </div>
+            </div>
+            
+            <button 
+                onclick="copyExtension('117', 'IT - الدعم الفني')" 
+                class="w-full sm:w-auto bg-white text-amber-700 hover:bg-amber-50 active:scale-95 font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+                <span class="text-sm">تحويلة</span>
+                <span class="text-xl tracking-wider" dir="ltr">117</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- أزرار الفلترة السريعة بالأقسام -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="filterTabs">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white shadow-sm">
+                الكل
+            </button>
+            <button data-filter="admin" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                الإدارة (المكتب)
+            </button>
+            <button data-filter="ground" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                مكتب الدور الأرضي
+            </button>
+            <button data-filter="second" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                مكتب الدور الثاني
+            </button>
+        </div>
+
+        <!-- حاوية عرض الأقسام والبطاقات -->
+        <div id="directoryContainer" class="space-y-6">
+            <!-- يتم توليد الأقسام والبطاقات ديناميكياً عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حالة عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-700">لا توجد نتائج مطابقة لبحثك</h3>
+            <p class="text-sm text-slate-500 mt-1">تأكد من كتابة الاسم أو رقم التحويلة بشكل صحيح</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+                عرض جميع الأرقام
+            </button>
+        </div>
+
+    </main>
+
+    <!-- إشعار منبثق (Toast) عند نسخ الرقم -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-bold">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+            </span>
+            <span id="toastMessage">تم نسخ الرقم</span>
+        </div>
+    </div>
+
+    <!-- التذييل السفلي -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-xs sm:text-sm font-semibold text-slate-500">
+                تطوير وإدارة قسم تكنولوجيا المعلومات <span class="text-sky-700 font-bold">(IT)</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- منطق البيانات والبحث والنسخ -->
+    <script>
+        // بيانات الأرقام الداخلية مقسمة حسب الأدوار
+        const directoryData = [
+            {
+                id: 'admin',
+                title: 'الإدارة (المكتب)',
+                badgeColor: 'bg-blue-100 text-blue-800',
+                items: [
+                    { name: 'مكتب م/ أحمد', ext: '112' },
+                    { name: 'أ/ محمد ابوشلوع', ext: '106' },
+                    { name: 'اللواء / عادل', ext: '115' },
+                    { name: 'سكرتارية الادارة', ext: '101 / 0' },
+                    { name: 'م/ فاطمة', ext: '108' },
+                    { name: 'أ/ أحمد مدحت', ext: '109' },
+                    { name: 'اوفيس', ext: '116' }
+                ]
+            },
+            {
+                id: 'ground',
+                title: 'مكتب الدور الأرضي',
+                badgeColor: 'bg-sky-100 text-sky-800',
+                items: [
+                    { name: 'م/ حاتم', ext: '107' },
+                    { name: 'مكتب المقايسات', ext: '113' },
+                    { name: 'الحسابات / المشتريات', ext: '110 / 118' },
+                    { name: 'غرفه السواقين', ext: '104' },
+                    { name: 'سكرتارية المكتب 2', ext: '102' },
+                    { name: 'IT', ext: '117', highlight: true },
+                    { name: 'غرفة الاجتماعات', ext: '105' },
+                    { name: 'مكتب (1)', ext: '111' },
+                    { name: 'أوفيس', ext: '114' }
+                ]
+            },
+            {
+                id: 'second',
+                title: 'مكتب الدور الثاني',
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                items: [
+                    { name: 'م/ كريم', ext: '120' },
+                    { name: 'المكتب الفني (امنية - عمرو)', ext: '121' },
+                    { name: 'المكتب الفني (حسام)', ext: '124' },
+                    { name: 'سكرتارية', ext: '119' },
+                    { name: 'غرفة الاجتماعات', ext: '123' },
+                    { name: 'أوفيس', ext: '122' }
+                ]
+            }
+        ];
+
+        // متغيرات الحالة
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let toastTimeout = null;
+
+        // عناصر DOM
+        const directoryContainer = document.getElementById('directoryContainer');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const emptyState = document.getElementById('emptyState');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // دالة توحيد الحروف العربية لتسهيل البحث (أ إ آ -> ا، ة -> ه، ى -> ي)
+        function normalizeArabic(text) {
+            return text
+                .toString()
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .trim();
+        }
+
+        // دالة عرض القائمة بناءً على الفلتر والبحث
+        function renderDirectory() {
+            const normalizedQuery = normalizeArabic(currentSearch);
+            let totalVisibleItems = 0;
+            let html = '';
+
+            directoryData.forEach(section => {
+                // تخطي القسم إذا كان لا يطابق الفلتر المختار
+                if (currentFilter !== 'all' && section.id !== currentFilter) {
+                    return;
+                }
+
+                // تصفية العناصر داخل القسم بناءً على البحث
+                const filteredItems = section.items.filter(item => {
+                    if (!normalizedQuery) return true;
+                    const matchName = normalizeArabic(item.name).includes(normalizedQuery);
+                    const matchExt = item.ext.includes(normalizedQuery);
+                    const matchSection = normalizeArabic(section.title).includes(normalizedQuery);
+                    return matchName || matchExt || matchSection;
+                });
+
+                if (filteredItems.length === 0) return;
+
+                totalVisibleItems += filteredItems.length;
+
+                // بناء بطاقة القسم
+                html += `
+                    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50/90 px-4 sm:px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-6 rounded-full bg-sky-600"></span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">${section.title}</h2>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${section.badgeColor}">
+                                ${filteredItems.length} ${filteredItems.length === 1 ? 'تحويلة' : 'تحويلات'}
+                            </span>
+                        </div>
+                        
+                        <div class="divide-y divide-slate-100">
+                            ${filteredItems.map(item => `
+                                <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-sky-50/40 transition group ${item.highlight ? 'bg-amber-50/40' : ''}">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-9 h-9 rounded-xl ${item.highlight ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600 group-hover:bg-sky-100 group-hover:text-sky-700'} flex items-center justify-center shrink-0 transition">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-bold text-slate-800 text-sm sm:text-base truncate">${item.name}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span dir="ltr" class="font-extrabold text-base sm:text-lg px-3 py-1 rounded-xl ${item.highlight ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-900 border border-slate-200/70'} tracking-wide">
+                                            ${item.ext}
+                                        </span>
+                                        <button 
+                                            onclick="copyExtension('${item.ext}', '${item.name}')"
+                                            title="نسخ الرقم"
+                                            aria-label="نسخ رقم ${item.name}"
+                                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-500 hover:text-white border border-slate-200 hover:border-sky-600 active:scale-95 transition cursor-pointer"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            directoryContainer.innerHTML = html;
+
+            // إظهار أو إخفاء رسالة عدم وجود نتائج
+            if (totalVisibleItems === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // دالة نسخ الرقم مع إشعار بصري متوافق مع جميع المتصفحات
+        function copyExtension(extNumber, labelName) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = extNumber;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast(`تم نسخ رقم (${extNumber}) - ${labelName}`);
+            } catch (err) {
+                showToast(`رقم التحويلة: ${extNumber}`);
+            }
+        }
+
+        // إظهار رسالة الإشعار المؤقتة
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // الاستماع للكتابة في مربع البحث
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            if (currentSearch.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderDirectory();
+        });
+
+        // زر مسح البحث
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            searchInput.focus();
+            renderDirectory();
+        });
+
+        // أزرار الفلترة حسب الدور
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderDirectory();
+            });
+        });
+
+        // إعادة تعيين البحث والفلاتر
+        function resetFilters() {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            currentFilter = 'all';
+            filterBtns[0].click();
+        }
+
+        // تشغيل العرض المبدئي
+        renderDirectory();
+    </script>
+</body>
+</html>
+```
